@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TodoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">todo-management-spring-boot</a> &gt; <a href="index.source.html" class="el_package">net.guides.springboot.todomanagement.controller</a> &gt; <span class="el_source">TodoController.java</span></div><h1>TodoController.java</h1><pre class="source lang-java linenums">package net.guides.springboot.todomanagement.controller;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import javax.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.propertyeditors.CustomDateEditor;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.WebDataBinder;
+import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import net.guides.springboot.todomanagement.model.Todo;
+import net.guides.springboot.todomanagement.service.ITodoService;
+
+@Controller
+<span class="fc" id="L25">public class TodoController {</span>
+
+	@Autowired
+	private ITodoService todoService;
+
+	@InitBinder
+	public void initBinder(WebDataBinder binder) {
+		// Date - dd/MM/yyyy
+<span class="fc" id="L33">		SimpleDateFormat dateFormat = new SimpleDateFormat(&quot;dd/MM/yyyy&quot;);</span>
+<span class="fc" id="L34">		binder.registerCustomEditor(Date.class, new CustomDateEditor(dateFormat, false));</span>
+<span class="fc" id="L35">	}</span>
+
+	@RequestMapping(value = &quot;/list-todos&quot;, method = RequestMethod.GET)
+	public String showTodos(ModelMap model) {
+<span class="fc" id="L39">		String name = getLoggedInUserName(model);</span>
+<span class="fc" id="L40">		model.put(&quot;todos&quot;, todoService.getTodosByUser(name));</span>
+		// model.put(&quot;todos&quot;, service.retrieveTodos(name));
+<span class="fc" id="L42">		return &quot;list-todos&quot;;</span>
+	}
+
+	private String getLoggedInUserName(ModelMap model) {
+<span class="fc" id="L46">		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();</span>
+
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">		if (principal instanceof UserDetails) {</span>
+<span class="fc" id="L49">			return ((UserDetails) principal).getUsername();</span>
+		}
+
+<span class="nc" id="L52">		return principal.toString();</span>
+	}
+
+	@RequestMapping(value = &quot;/add-todo&quot;, method = RequestMethod.GET)
+	public String showAddTodoPage(ModelMap model) {
+<span class="fc" id="L57">		model.addAttribute(&quot;todo&quot;, new Todo());</span>
+<span class="fc" id="L58">		return &quot;todo&quot;;</span>
+	}
+
+	@RequestMapping(value = &quot;/delete-todo&quot;, method = RequestMethod.GET)
+	public String deleteTodo(@RequestParam long id) {
+<span class="fc" id="L63">		todoService.deleteTodo(id);</span>
+		// service.deleteTodo(id);
+<span class="fc" id="L65">		return &quot;redirect:/list-todos&quot;;</span>
+	}
+
+	@RequestMapping(value = &quot;/update-todo&quot;, method = RequestMethod.GET)
+	public String showUpdateTodoPage(@RequestParam long id, ModelMap model) {
+<span class="fc" id="L70">		Todo todo = todoService.getTodoById(id).get();</span>
+<span class="fc" id="L71">		model.put(&quot;todo&quot;, todo);</span>
+<span class="fc" id="L72">		return &quot;todo&quot;;</span>
+	}
+
+	@RequestMapping(value = &quot;/update-todo&quot;, method = RequestMethod.POST)
+	public String updateTodo(ModelMap model, @Valid Todo todo, BindingResult result) {
+
+<span class="fc bfc" id="L78" title="All 2 branches covered.">		if (result.hasErrors()) {</span>
+<span class="fc" id="L79">			return &quot;todo&quot;;</span>
+		}
+
+<span class="fc" id="L82">		todo.setUserName(getLoggedInUserName(model));</span>
+<span class="fc" id="L83">		todoService.updateTodo(todo);</span>
+<span class="fc" id="L84">		return &quot;redirect:/list-todos&quot;;</span>
+	}
+
+	@RequestMapping(value = &quot;/add-todo&quot;, method = RequestMethod.POST)
+	public String addTodo(ModelMap model, @Valid Todo todo, BindingResult result) {
+
+<span class="fc bfc" id="L90" title="All 2 branches covered.">		if (result.hasErrors()) {</span>
+<span class="fc" id="L91">			return &quot;todo&quot;;</span>
+		}
+
+<span class="fc" id="L94">		todo.setUserName(getLoggedInUserName(model));</span>
+<span class="fc" id="L95">		todoService.saveTodo(todo);</span>
+<span class="fc" id="L96">		return &quot;redirect:/list-todos&quot;;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.2.201808211720</span></div></body></html>
