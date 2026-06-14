@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: net.guides.springboot.todomanagement.service.TodoServiceTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.757 s - in net.guides.springboot.todomanagement.service.TodoServiceTest

@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: net.guides.springboot.todomanagement.security.SecurityConfigurationTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.194 s - in net.guides.springboot.todomanagement.security.SecurityConfigurationTest

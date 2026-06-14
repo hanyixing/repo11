@@ -1,0 +1,4 @@
+net\guides\springboot\todomanagement\security\SecurityConfigurationTest.class
+net\guides\springboot\todomanagement\controller\TodoControllerTest.class
+net\guides\springboot\todomanagement\TodoManagementSpringBoot2ApplicationTests.class
+net\guides\springboot\todomanagement\service\TodoServiceTest.class
