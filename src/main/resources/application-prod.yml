@@ -1,0 +1,19 @@
+# Production profile: NO secrets are committed here. All connection
+# parameters are resolved from environment variables at runtime.
+# DB_PASSWORD has no default on purpose -> the app fails fast if it is
+# not provided, preventing accidental use of insecure credentials.
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:users_database}?useSSL=false
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL5InnoDBDialect
+
+server:
+  port: ${SERVER_PORT:8080}

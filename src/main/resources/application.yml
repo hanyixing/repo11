@@ -1,0 +1,13 @@
+# Base configuration shared across all environments.
+# The active Spring profile is injected at build time by the active Maven
+# profile (dev / test / prod) through resource filtering; the default is dev.
+# Override it at runtime with the SPRING_PROFILES_ACTIVE environment variable.
+spring:
+  profiles:
+    active: '@spring.profiles.active@'
+
+  # Spring MVC view resolver (JSP views under /WEB-INF/jsp/)
+  mvc:
+    view:
+      prefix: /WEB-INF/jsp/
+      suffix: .jsp

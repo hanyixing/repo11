@@ -1,0 +1,53 @@
+# Docker Compose orchestration for the Todo management stack.
+# Secrets are read from a local, git-ignored .env file (see .env.example).
+
+services:
+  mysql:
+    image: mysql:5.7
+    container_name: todo-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_NAME:-users_database}
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - todo-net
+    restart: unless-stopped
+
+  todo-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: todo-management-spring-boot:latest
+    container_name: todo-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-users_database}
+      DB_USERNAME: ${DB_USERNAME:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-root}
+      JPA_DDL_AUTO: update
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    networks:
+      - todo-net
+    restart: unless-stopped
+
+volumes:
+  mysql-data:
+
+networks:
+  todo-net:
+    driver: bridge

@@ -1,0 +1,28 @@
+# Build artifacts (rebuilt inside the image)
+target/
+
+# VCS / CI
+.git/
+.gitignore
+.github/
+
+# Local environment & secrets
+.env
+.env.*
+*.local.yml
+application-*-local.yml
+
+# Docker tooling & scripts (not needed in the build context)
+Dockerfile
+.dockerignore
+docker-compose*.yml
+*.sh
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Docs
+*.md
